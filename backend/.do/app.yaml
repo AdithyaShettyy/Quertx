@@ -1,0 +1,32 @@
+name: travelquest-backend
+region: blr
+services:
+  - name: api
+    source_dir: /backend
+    github:
+      branch: main
+      deploy_on_push: true
+      repo: AdithyaShettyy/TravelQuest
+    run_command: npm start
+    build_command: npm install
+    environment_slug: node-js
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    http_port: 3000
+    envs:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        type: SECRET
+        value: your-super-secret-jwt-key-change-this
+      - key: DATABASE_URL
+        type: SECRET
+        value: ${db.DATABASE_URL}
+
+databases:
+  - name: db
+    engine: PG
+    production: false
+    cluster_name: travelquest-db
+    db_name: travelquest
+    db_user: travelquest_user

@@ -1,0 +1,39 @@
+services:
+  # Backend API
+  - type: web
+    name: travelquest-api
+    runtime: node
+    region: oregon
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: travelquest-db
+          property: connectionString
+
+  # ML Verification Service  
+  - type: web
+    name: travelquest-ml
+    runtime: python
+    region: oregon
+    plan: free
+    rootDir: verification
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: FLASK_ENV
+        value: production
+
+databases:
+  - name: travelquest-db
+    databaseName: travelquest
+    user: travelquest
+    plan: free
+    region: oregon

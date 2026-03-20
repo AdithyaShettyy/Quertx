@@ -1,0 +1,26 @@
+{
+  "model_type": "MobileNetV2_Pretrained",
+  "num_classes": 17,
+  "input_size": 224,
+  "classes": [
+    "peace_sign",
+    "thumbs_up",
+    "shaka",
+    "rock_on",
+    "ok_sign",
+    "fist_bump",
+    "open_palm",
+    "fingers_crossed",
+    "clapping",
+    "namaste",
+    "arms_raised",
+    "flexing",
+    "standing",
+    "jumping",
+    "sunglasses",
+    "hat",
+    "holding_phone"
+  ],
+  "training_status": "pretrained_only",
+  "note": "Using ImageNet features. For better accuracy, fine-tune with real gesture data."
+}

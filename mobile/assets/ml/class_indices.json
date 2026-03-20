@@ -1,0 +1,19 @@
+{
+  "peace_sign": 0,
+  "thumbs_up": 1,
+  "shaka": 2,
+  "rock_on": 3,
+  "ok_sign": 4,
+  "fist_bump": 5,
+  "open_palm": 6,
+  "fingers_crossed": 7,
+  "clapping": 8,
+  "namaste": 9,
+  "arms_raised": 10,
+  "flexing": 11,
+  "standing": 12,
+  "jumping": 13,
+  "sunglasses": 14,
+  "hat": 15,
+  "holding_phone": 16
+}
